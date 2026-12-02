@@ -1,0 +1,6 @@
+[
+  { "name": "1-kebun-siang.png", "query": "?shot=1-kebun-siang&seed=7" },
+  { "name": "2-pasar.png", "query": "?shot=2-pasar&seed=7" },
+  { "name": "3-panen.png", "query": "?shot=3-panen&seed=7" },
+  { "name": "4-festival.png", "query": "?shot=4-festival&seed=7" }
+]
