@@ -83,6 +83,15 @@ await wait(1500);
 const start = await send('Runtime.evaluate', { expression: 'document.querySelector("canvas") !== null', returnByValue: true });
 if (start.result.value !== true) problems.push('the canvas never appeared');
 
+// The real pointer must stay visible over the canvas and the page around it.
+const cursor = await send('Runtime.evaluate', {
+  expression: '(() => [getComputedStyle(document.querySelector("canvas")).cursor, getComputedStyle(document.body).cursor])()',
+  returnByValue: true,
+});
+for (const value of cursor.result.value) {
+  if (value === 'none' || value === '') problems.push(`the page hides the mouse cursor (cursor: ${value})`);
+}
+
 // Start the year, then walk, swap tools and open every panel.
 await click(640, 493);
 await key('KeyW', 'w', 87);
@@ -91,10 +100,35 @@ for (const slot of ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 
   const code = Number(slot.slice(-1));
   await key(slot, String(code), 48 + code);
 }
-for (const [code, keyName, keyCode] of [['KeyI', 'i', 73], ['KeyP', 'p', 80], ['KeyK', 'k', 75], ['KeyB', 'b', 66], ['KeyJ', 'j', 74], ['KeyA', 'a', 65], ['KeyH', 'h', 72], ['Escape', 'Escape', 27], ['Escape', 'Escape', 27]]) {
+for (const [code, keyName, keyCode] of [['KeyI', 'i', 73], ['KeyP', 'p', 80], ['KeyK', 'k', 75], ['KeyB', 'b', 66], ['KeyJ', 'j', 74], ['KeyH', 'h', 72], ['Escape', 'Escape', 27], ['Escape', 'Escape', 27]]) {
   await key(code, keyName, keyCode);
 }
+// The awards panel has no letter shortcut any more: it opens from the menu bar only.
+await click(1076, 686);
+await key('Escape', 'Escape', 27);
 await wait(400);
+
+const hudPixel = async () => send('Runtime.evaluate', {
+  expression: '(() => { const c = document.querySelector("canvas"); const d = c.getContext("2d").getImageData(30, 40, 1, 1).data; return [d[0], d[1], d[2]]; })()',
+  returnByValue: true,
+});
+const worldPixels = async () => send('Runtime.evaluate', {
+  expression: '(() => { const ctx = document.querySelector("canvas").getContext("2d"); return [[620,300],[560,420],[700,520]].flatMap(([x, y]) => Array.from(ctx.getImageData(x, y, 1, 1).data.slice(0, 3))); })()',
+  returnByValue: true,
+});
+
+// Hold A: the farmer must walk left and no panel may open (a panel dims the static HUD card).
+const hudBefore = (await hudPixel()).result.value;
+const frameBefore = (await worldPixels()).result.value;
+await send('Input.dispatchKeyEvent', { type: 'keyDown', windowsVirtualKeyCode: 65, code: 'KeyA', key: 'a' });
+await wait(600);
+await send('Input.dispatchKeyEvent', { type: 'keyUp', windowsVirtualKeyCode: 65, code: 'KeyA', key: 'a' });
+await wait(150);
+const hudAfter = (await hudPixel()).result.value;
+const frameAfter = (await worldPixels()).result.value;
+const hudShift = Math.abs(hudBefore[0] - hudAfter[0]) + Math.abs(hudBefore[1] - hudAfter[1]) + Math.abs(hudBefore[2] - hudAfter[2]);
+if (hudShift > 30) problems.push('holding A dimmed the HUD, so a panel opened on a movement key');
+if (frameBefore.every((value, index) => value === frameAfter[index])) problems.push('holding A changed nothing on screen, so the farmer did not walk');
 
 const canvas = await send('Runtime.evaluate', {
   expression: '(() => { const c = document.querySelector("canvas"); return c ? c.toDataURL().length : 0; })()',

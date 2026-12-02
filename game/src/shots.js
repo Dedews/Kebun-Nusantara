@@ -80,8 +80,10 @@ function sceneFarm(context) {
 function sceneMarket(context) {
   const { state, player } = context;
   baseFarm(state, player);
-  setDay(state, 10);
+  setDay(state, 3);
+  state.seasonNow = 'spring';
   state.coins = 486;
+  state.inventory.seeds = { carrot: 3, lettuce: 2, tomato: 2 };
   state.panel = 'market';
   state.inventory.harvest = [];
   harvest(state, 'tomato', 6, 0);
@@ -120,14 +122,19 @@ function sceneHarvest(context) {
   harvest(state, 'rice', 1, 1);
   state.inventory.goods = { egg: 2, milk: 1, goatmilk: 0 };
   state.inventory.seeds = { tomato: 2, corn: 1, chili: 1, carrot: 3, lettuce: 1, pumpkin: 2 };
-  state.panel = 'inventory';
-  player.x = 230;
-  player.y = 812;
-  player.facing = 'right';
-  state.pointer = { x: 300, y: 300 };
-  effects.sparkle(160, 856, '#f2d06a');
-  effects.sparkle(232, 858, '#f2d06a');
-  effects.floatText(330, 800, '+45', '#e0a02b', 18);
+  // No modal here: the satchel pad is opaque and would hide every bed. The always-on satchel card
+  // and the sickle in hand carry the inventory side, while the ready beds sparkle in the open.
+  player.x = 560;
+  player.y = 780;
+  player.facing = 'down';
+  state.pointer = { x: 640, y: 680 };
+  state.hoverPlot = null;
+  effects.sparkle(370, 884, '#f2d06a');
+  effects.sparkle(505, 882, '#f2d06a');
+  effects.sparkle(645, 886, '#f2d06a');
+  effects.sparkle(782, 880, '#f2d06a');
+  effects.sparkle(920, 884, '#f2d06a');
+  effects.floatText(700, 900, '+45', '#e0a02b', 18);
 }
 
 function sceneFestival(context) {

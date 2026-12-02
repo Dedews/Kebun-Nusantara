@@ -264,7 +264,6 @@ function handleKey(code) {
     else if (code === 'KeyK' && state.panel === 'calendar') state.panel = null;
     else if (code === 'KeyB' && state.panel === 'book') state.panel = null;
     else if (code === 'KeyJ' && state.panel === 'quests') state.panel = null;
-    else if (code === 'KeyA' && state.panel === 'achievements') state.panel = null;
     else if (code === 'KeyH' && state.panel === 'help') state.panel = null;
     return;
   }
@@ -278,7 +277,6 @@ function handleKey(code) {
   else if (code === 'KeyK') openPanelFor('calendar');
   else if (code === 'KeyB') openPanelFor('book');
   else if (code === 'KeyJ') openPanelFor('quests');
-  else if (code === 'KeyA') openPanelFor('achievements');
   else if (code === 'KeyH') openPanelFor('help');
   else if (code === 'KeyE') {
     if (state.festivalOpen && Math.hypot(player.x - 1010, player.y - 470) < 96) {

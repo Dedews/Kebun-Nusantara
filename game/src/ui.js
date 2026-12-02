@@ -22,7 +22,7 @@ export const MENU_BUTTONS = [
   { id: 'inventory', label: 'Bag', key: 'I' },
   { id: 'market', label: 'Market', key: 'P' },
   { id: 'calendar', label: 'Calendar', key: 'K' },
-  { id: 'achievements', label: 'Awards', key: 'A' },
+  { id: 'achievements', label: 'Awards', key: 'Click' },
   { id: 'help', label: 'Help', key: 'H' },
   { id: 'pause', label: 'Pause', key: 'Esc' },
 ];

@@ -499,7 +499,8 @@ const HELP_LINES = [
   ['1 – 8', 'hoe, can, seeds, fertilizer, pesticide, sickle, feed, hand'],
   ['E', 'the one useful thing where you stand: fill the can, use a door, pet or feed an animal, pick a crop'],
   ['P / M / K / I', 'market, mute, calendar, satchel'],
-  ['B / J / A / H', 'crop book, orders, awards, help'],
+  ['B / J / H', 'crop book, orders, help'],
+  ['Menu bar', 'click a button for the satchel, market, awards and pause'],
   ['Esc', 'pause, save, help'],
   ['Sleep', 'press E at the farmhouse door to end the day'],
 ];
